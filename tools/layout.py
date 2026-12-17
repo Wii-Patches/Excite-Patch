@@ -12,14 +12,15 @@ above).  The first 0x20 bytes are skipped: the word at 0x80001800 is overwritten
 by the OS early on.  Each feature gets a fixed window so the three patches can be
 combined freely.  The routines hold no variables of their own.
 """
+
 CAVE_BASE = 0x80001820
 CAVE_LIMIT = 0x80003000
 
-SD_BASE = 0x80001820          # SDHC hook trampolines
+SD_BASE = 0x80001820  # SDHC hook trampolines
 SD_END = 0x80001A00
-GC_BASE = 0x80001A00          # GameCube controller hook trampolines
+GC_BASE = 0x80001A00  # GameCube controller hook trampolines
 GC_END = 0x80002500
-CC_BASE = 0x80002500          # Classic Controller hook trampolines
+CC_BASE = 0x80002500  # Classic Controller hook trampolines
 CC_END = 0x80002A00
 
-WINDOWS = {'sd': (SD_BASE, SD_END), 'gc': (GC_BASE, GC_END), 'cc': (CC_BASE, CC_END)}
+WINDOWS = {"sd": (SD_BASE, SD_END), "gc": (GC_BASE, GC_END), "cc": (CC_BASE, CC_END)}
